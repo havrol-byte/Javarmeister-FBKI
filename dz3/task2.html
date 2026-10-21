@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Таблица умножения</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            margin: 20px;
+        }
+        th, td {
+            border: 1px solid #333;
+            width: 50px;
+            height: 35px;
+            text-align: center;
+            vertical-align: middle;
+        }
+        th {
+            background-color: #2196F3;
+            color: white;
+        }
+        td:hover {
+            background-color: #e3f2fd;
+        }
+        .header-cell {
+            background-color: #1976D2;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Таблица умножения от 1 до 10</h2>
+    <table id="multiplication"></table>
+
+    <script>
+        const table = document.getElementById('multiplication');
+
+        // Заголовочная строка
+        const headerRow = document.createElement('tr');
+        const emptyTh = document.createElement('th');
+        emptyTh.textContent = '0';
+        headerRow.appendChild(emptyTh);
+
+        for (let j = 1; j <= 10; j++) {
+            const th = document.createElement('th');
+            th.textContent = j;
+            headerRow.appendChild(th);
+        }
+        table.appendChild(headerRow);
+
+        // Строки с данными
+        for (let i = 1; i <= 10; i++) {
+            const row = document.createElement('tr');
+
+            // Заголовок строки
+            const rowHeader = document.createElement('th');
+            rowHeader.textContent = i;
+            rowHeader.classList.add('header-cell');
+            row.appendChild(rowHeader);
+
+            // Ячейки с произведениями
+            for (let j = 1; j <= 10; j++) {
+                const td = document.createElement('td');
+                td.textContent = i * j;
+                row.appendChild(td);
+            }
+
+            table.appendChild(row);
+        }
+    </script>
+
+</body>
+</html>

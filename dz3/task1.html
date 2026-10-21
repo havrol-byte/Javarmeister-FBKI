@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Календарь</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            margin: 20px;
+        }
+        th, td {
+            border: 1px solid #333;
+            width: 40px;
+            height: 40px;
+            text-align: center;
+            vertical-align: middle;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .today {
+            background-color: #ffeb3b;
+            font-weight: bold;
+        }
+        .empty {
+            background-color: #f5f5f5;
+        }
+        caption {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <table id="calendar"></table>
+
+    <script>
+        const monthNames = [
+            'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+            'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'
+        ];
+        const dayNames = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = now.getMonth();
+        const today = now.getDate();
+
+        const firstDay = new Date(year, month, 1);
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+        let startDay = firstDay.getDay();
+        startDay = startDay === 0 ? 6 : startDay - 1;
+
+        const table = document.getElementById('calendar');
+
+        // Заголовок таблицы
+        const caption = document.createElement('caption');
+        caption.textContent = `${monthNames[month]} ${year}`;
+        table.appendChild(caption);
+
+        // Строка с днями недели
+        const thead = document.createElement('tr');
+        dayNames.forEach(day => {
+            const th = document.createElement('th');
+            th.textContent = day;
+            thead.appendChild(th);
+        });
+        table.appendChild(thead);
+
+        let dayCounter = 1;
+        let row = document.createElement('tr');
+
+        for (let i = 0; i < startDay; i++) {
+            const td = document.createElement('td');
+            td.classList.add('empty');
+            row.appendChild(td);
+        }
+
+        while (dayCounter <= daysInMonth) {
+            const td = document.createElement('td');
+            td.textContent = dayCounter;
+
+            if (dayCounter === today) {
+                td.classList.add('today');
+            }
+
+            row.appendChild(td);
+
+            if ((startDay + dayCounter) % 7 === 0) {
+                table.appendChild(row);
+                row = document.createElement('tr');
+            }
+
+            dayCounter++;
+        }
+
+        while (row.children.length < 7) {
+            const td = document.createElement('td');
+            td.classList.add('empty');
+            row.appendChild(td);
+        }
+        table.appendChild(row);
+    </script>
+
+</body>
+</html>
