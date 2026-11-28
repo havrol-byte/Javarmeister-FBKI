@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Конструктор визиток</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 24px 16px;
+      font-family: Arial, sans-serif;
+      color: #262033;
+      background: #f4f1fa;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .panel {
+      min-width: 0;
+      padding: 20px;
+      border: 1px solid #ddd6e7;
+      border-radius: 10px;
+      background: white;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 20px;
+    }
+
+    .field-label {
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .field {
+      display: block;
+      width: 100%;
+      margin-top: 4px;
+      padding: 8px;
+      font: inherit;
+    }
+
+    .option {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    button {
+      margin-top: 8px;
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 6px;
+      background: #663ac7;
+      color: white;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .card {
+      max-width: 360px;
+      padding: 16px;
+      border: 2px solid transparent;
+      overflow-wrap: anywhere;
+    }
+
+    .with-border {
+      border-color: currentColor;
+    }
+
+    .rounded {
+      border-radius: 12px;
+    }
+
+    .card h3 {
+      margin: 0;
+    }
+
+    .card p {
+      margin: 6px 0 0;
+    }
+
+    .contacts {
+      margin-top: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Конструктор визиток</h1>
+
+    <div class="layout">
+      <form id="editor" class="panel">
+        <h2>Контактные данные</h2>
+        <label class="field-label">Имя и фамилия
+          <input class="field" name="fullName" autocomplete="name" placeholder="Анна Смирнова" required>
+        </label>
+        <label class="field-label">Должность
+          <input class="field" name="job" autocomplete="organization-title" placeholder="Графический дизайнер">
+        </label>
+        <label class="field-label">Телефон
+          <input class="field" name="phone" type="tel" autocomplete="tel" placeholder="+7 900 123-45-67">
+        </label>
+        <label class="field-label">Электронная почта
+          <input class="field" name="email" type="email" autocomplete="email" placeholder="anna@example.com">
+        </label>
+
+        <h2>Оформление</h2>
+        <label class="option"><input name="border" type="checkbox"> Рамка</label>
+        <label class="option"><input name="rounded" type="checkbox" checked> Скруглённые углы</label>
+        <label class="option">Цвет фона <input name="background" type="color" value="#e6dafa"></label>
+        <label class="option">Цвет текста <input name="ink" type="color" value="#281944"></label>
+
+        <button type="submit">Применить</button>
+      </form>
+
+      <section class="panel" aria-labelledby="preview-title">
+        <h2 id="preview-title">Предпросмотр</h2>
+        <div aria-live="polite">
+          <p id="empty">Заполни имя и нажми «Применить».</p>
+          <article id="card" class="card" hidden>
+            <h3 id="card-name"></h3>
+            <p id="card-job"></p>
+            <div id="card-contacts" class="contacts">
+              <p id="card-phone"></p>
+              <p id="card-email"></p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const editor = document.querySelector('#editor');
+    const nameInput = editor.elements.namedItem('fullName');
+    const card = document.querySelector('#card');
+    const empty = document.querySelector('#empty');
+    const contacts = document.querySelector('#card-contacts');
+    const cardFields = {
+      fullName: document.querySelector('#card-name'),
+      job: document.querySelector('#card-job'),
+      phone: document.querySelector('#card-phone'),
+      email: document.querySelector('#card-email'),
+    };
+
+    nameInput.addEventListener('input', () => nameInput.setCustomValidity(''));
+    editor.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const fields = new FormData(editor);
+      if (!fields.get('fullName').trim()) {
+        nameInput.setCustomValidity('Введи имя и фамилию.');
+        nameInput.reportValidity();
+        return;
+      }
+
+      for (const [name, element] of Object.entries(cardFields)) {
+        const value = fields.get(name).trim();
+        element.textContent = value;
+        element.hidden = !value;
+      }
+
+      contacts.hidden = cardFields.phone.hidden && cardFields.email.hidden;
+      card.classList.toggle('with-border', fields.has('border'));
+      card.classList.toggle('rounded', fields.has('rounded'));
+      card.style.backgroundColor = fields.get('background');
+      card.style.color = fields.get('ink');
+      empty.hidden = true;
+      card.hidden = false;
+    });
+  </script>
+</body>
+</html>
