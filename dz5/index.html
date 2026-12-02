@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Список задач</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <h1>Список задач</h1>
+  <button id="add-task" type="button">Добавить</button>
+
+  <section id="task-card" aria-label="Задача" hidden>
+    <form id="task-form">
+      <label for="task-title">Название</label>
+      <input id="task-title" type="text" required>
+
+      <label for="task-priority">Приоритет</label>
+      <select id="task-priority">
+        <option value="low">Низкий</option>
+        <option value="medium" selected>Средний</option>
+        <option value="high">Высокий</option>
+      </select>
+
+      <button id="save-task" type="submit">Сохранить</button>
+      <button id="cancel-task" type="button">Отмена</button>
+    </form>
+  </section>
+
+  <ul id="tasks">
+    <li class="task">
+      <input class="task__done" type="checkbox" aria-label="Задача выполнена">
+      <span class="task__text">Задача 1</span>
+      <span class="task__priority" data-priority="high" role="img"
+            aria-label="Приоритет: высокий" title="Приоритет: высокий"></span>
+      <button class="task__edit" type="button">Изменить</button>
+      <button class="task__delete" type="button">Удалить</button>
+    </li>
+  </ul>
+</body>
+</html>
