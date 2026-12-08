@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сапёр</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Сапёр</h1>
+      <button id="reset" type="button">Новая игра</button>
+    </header>
+    <div class="counts">
+      <span>Мины: <strong id="mine-count"></strong></span>
+      <span>Флажки: <strong id="flag-count"></strong></span>
+    </div>
+    <div id="board" role="group" aria-label="Игровое поле 12 на 12"
+         aria-describedby="controls"></div>
+    <p id="status" role="status"></p>
+    <p id="controls">
+      Левый клик или Enter / Пробел  открывает клетку.
+      Правый клик или Ctrl + Enter / Пробел ставит или снимает флажок.
+      Клавиша Tab переводит фокус на поле, стрелки перемещают его по клеткам.
+    </p>
+  </main>
+</body>
+</html>
