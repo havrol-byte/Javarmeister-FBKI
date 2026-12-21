@@ -3,7 +3,7 @@ const mines = 20;
 const board = document.querySelector('#board');
 const message = document.querySelector('#status');
 const flagCount = document.querySelector('#flag-count');
-const field = []; // field[row][col] — клетка в указанной строке и столбце
+const field = [];
 let opened = 0;
 let flags = 0;
 let finished = false;
@@ -78,7 +78,6 @@ function openCell(cell) {
   if (count > 0) {
     cell.button.textContent = count;
   } else {
-    // Здесь рядом нет мин. Уже открытые клетки пропускаются в начале функции.
     for (const other of nearby) openCell(other);
   }
   if (opened === size * size - mines) {
@@ -108,7 +107,6 @@ function pressKey(event, cell) {
   }
 }
 
-// Создаём поле по строкам. Для каждой клетки создаём одну кнопку.
 document.querySelector('#mine-count').textContent = mines;
 flagCount.textContent = flags;
 message.textContent = 'Открой первую клетку';
